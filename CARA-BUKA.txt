@@ -1,0 +1,25 @@
+SELAMAT ULANG TAHUN, MUHAMMAD CALA SAHABI
+
+Ekstrak seluruh ZIP ke satu folder, kemudian buka scroll.html di browser.
+Biarkan folder public/photos berada di samping scroll.html agar semua foto tampil.
+
+Tekan Putar cerita untuk menikmati musik dan animasi otomatis selama satu menit.
+Tombol yang sama menjadi Jeda cerita saat pemutaran berjalan.
+Gulir ke bawah untuk maju dan ke atas untuk mundur. Scroll manual menjeda musik.
+Tekan Putar cerita lagi untuk melanjutkan musik dari posisi cerita yang dipilih.
+Browser dengan preferensi gerak minimal otomatis menampilkan cerita dan 19 foto sebagai galeri biasa.
+Tombol Ulang dari awal muncul di akhir cerita.
+
+Foto asli dari folder 8des dipakai dalam sepuluh bingkai, dengan sembilan foto pendamping yang berganti lembut.
+Foto 1 menjadi pembuka. Foto 19 menjadi penutup.
+
+Nama penerima: Muhammad Cala Sahabi.
+Musik: Monokrom oleh Tulus, dari file MP3 yang disediakan pengguna.
+Bagian yang dipakai: 00:37 sampai 01:37, dengan fade masuk dan keluar.
+File musik satu menit berada di public/monokrom-60s.mp3.
+Di mode baca, Putar musik memutar lagu tanpa menggerakkan halaman otomatis.
+Musik juga dijeda ketika tab disembunyikan.
+
+Caption foto, label di bagian atas dan tombol Baca tanpa animasi sudah dihapus sesuai permintaan.
+Tujuh adegan menggunakan naskah yang telah disetujui. Adegan 5 dan 6 berbahasa Inggris.
+Penutup: Selamat ulang tahun, Muhammad Cala Sahabi. We love you.

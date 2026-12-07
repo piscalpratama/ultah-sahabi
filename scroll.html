@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="Cerita ulang tahun dengan kolase foto yang bergerak mengikuti scroll.">
+  <title>Selamat ulang tahun, Muhammad Cala Sahabi</title>
+  <script>if(new URLSearchParams(location.search).has('video'))document.documentElement.classList.add('video-export');</script>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#f5f0e8; --ink:#262522; --red:#a53035; --surface:var(--paper); --foreground:var(--ink); }
+    * { box-sizing:border-box; }
+    html { scrollbar-color:var(--red) var(--paper); scrollbar-gutter:stable; }
+    body { margin:0; background:var(--surface); color:var(--foreground); font-family:Arial,sans-serif; }
+    ::selection { background:var(--red); color:var(--paper); }
+    button { font:inherit; color:inherit; cursor:pointer; min-height:44px; padding:10px 14px; border:1px solid currentColor; background:transparent; border-radius:3px; }
+    button:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    button:active { transform:translateY(1px); }
+    :focus-visible { outline:3px solid var(--ink); outline-offset:5px; }
+    [hidden] { display:none !important; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+    .viewport { display:none; position:fixed; inset:0; overflow:hidden; align-items:center; justify-content:center; }
+    .stage { position:relative; width:min(100vw, calc((100svh - 96px) * .5625)); aspect-ratio:9/16; flex:none; overflow:hidden; }
+    .art { position:absolute; left:0; top:0; width:720px; height:1280px; transform-origin:top left; }
+    .camera { position:absolute; inset:0; transform-origin:center; z-index:1; }
+    .bunting { position:absolute; top:16px; left:0; width:720px; height:115px; z-index:30; overflow:visible; }
+    .confetti { position:absolute; inset:0; z-index:0; pointer-events:none; }
+    .confetti-piece { position:absolute; top:0; left:0; width:12px; height:24px; }
+    .confetti-piece.round { width:13px; height:13px; border-radius:50%; }
+    .confetti-piece.ribbon { width:20px; height:44px; background:transparent !important; border:3px solid currentColor; border-right:0; border-bottom:0; border-radius:12px 0 0 0; }
+    .photo { position:absolute; top:0; left:0; margin:0; padding:12px; background:#fffdf8; box-shadow:4px 13px 26px #26252225; transform-origin:top left; }
+    .photo::before { content:""; position:absolute; top:-10px; left:35%; width:30%; height:24px; background:#eed17c; transform:rotate(-5deg); opacity:.94; z-index:2; }
+    .photo:nth-child(3n)::before { background:#b9d5c4; transform:rotate(7deg); }
+    .photo:nth-child(3n + 2)::before { background:#f4c6b4; transform:rotate(-8deg); }
+    .photo-face { position:relative; height:100%; overflow:hidden; background:#d8d5cf; }
+    .photo-face::after { content:""; position:absolute; inset:12px; border:1px dashed #625e58; pointer-events:none; }
+    .photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+    .photo.loaded .photo-face::after, .photo.loaded .placeholder { display:none; }
+    .placeholder { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; color:#4e4a44; font-family:Georgia,serif; }
+    .placeholder span { font-size:36px; }
+    .placeholder strong { font-size:96px; line-height:1.1; font-weight:400; }
+    .line { position:absolute; overflow:hidden; padding:5px 0 14px; z-index:20; }
+    .line-text { position:relative; line-height:1.02; letter-spacing:-.035em; white-space:pre-line; transform-origin:left center; font-weight:900; }
+    .line.celebrate .line-text { width:max-content; }
+    .line.celebrate .line-text::after { content:""; position:absolute; left:0; right:0; bottom:0; height:.22em; background:#eed17c; transform:rotate(-1deg); z-index:-1; }
+    .line.serif .line-text { font-family:Georgia,serif; font-weight:400; letter-spacing:-.025em; }
+    .art-footer { position:absolute; left:62px; right:62px; top:1125px; z-index:25; font-size:28px; line-height:1.35; }
+    .scroll-cue { position:fixed; left:20px; right:20px; bottom:max(18px, env(safe-area-inset-bottom)); z-index:40; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 8px; font-size:14px; color:var(--ink); background:var(--paper); }
+    .scroll-cue p { margin:0; min-width:0; }
+    .scroll-cue button { flex-shrink:0; font-size:14px; }
+    .cue-actions { display:flex; gap:8px; flex-shrink:0; }
+    #music-toggle { background:var(--red); border-color:var(--red); color:var(--paper); }
+    #music-toggle:hover:not(:disabled) { background:var(--ink); border-color:var(--ink); }
+    #music-toggle:disabled { cursor:wait; }
+    .music-error { margin:0; font-size:14px; line-height:1.4; }
+    #music { display:block; width:min(440px,calc(100% - 48px)); margin:24px auto; }
+    .enhanced #music { display:none; }
+    .progress-track { position:fixed; z-index:60; left:0; right:0; bottom:0; height:3px; background:var(--paper); }
+    .progress-fill { height:100%; background:var(--red); transform:scaleX(0); transform-origin:left; }
+    .story { max-width:720px; margin:auto; padding:90px 24px 150px; }
+    .chapter { min-height:70svh; padding:50px 0; }
+    .chapter h1, .chapter h2 { font-size:clamp(2.4rem,8vw,4.5rem); line-height:1.02; letter-spacing:-.035em; margin:0 0 30px; text-wrap:balance; }
+    .chapter em { font-family:Georgia,serif; font-style:normal; font-weight:400; color:var(--red); }
+    .chapter p { max-width:50ch; line-height:1.6; font-size:18px; }
+    .photo-note { font-family:Georgia,serif; font-style:italic; }
+    .reading-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:30px; }
+    .reading-gallery figure { margin:0; padding:8px; background:#fffdf8; color:var(--ink); }
+    .reading-gallery img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; }
+    .reading-gallery.single { grid-template-columns:minmax(0,1fr); max-width:440px; }
+    .enhanced:not(.reading-mode) .viewport { display:flex; }
+    .enhanced:not(.reading-mode) .story { height:1000svh; max-width:none; padding:0; }
+    .enhanced:not(.reading-mode) .chapter { position:absolute; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip-path:inset(50%); }
+    .reading-mode .progress-track { display:none; }
+    .reading-mode { --surface:var(--paper) !important; --foreground:var(--ink) !important; }
+    html.video-export { scrollbar-gutter:auto; overflow:hidden; }
+    .video-export body { overflow:hidden; }
+    .video-export .stage { width:100vw; }
+    .video-export .scroll-cue, .video-export .progress-track, .video-export #music { display:none !important; }
+    @media (min-width:900px) {
+      .scroll-cue { left:36px; right:36px; bottom:30px; }
+    }
+    @media (prefers-reduced-motion:reduce) { button:active { transform:none; } }
+    @media (max-width:420px) { .reading-gallery { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:600px) {
+      .scroll-cue { flex-wrap:wrap; gap:8px; }
+      .scroll-cue > p { width:100%; }
+      .cue-actions { width:100%; justify-content:space-between; }
+      .scroll-cue button { padding:8px 10px; }
+      .stage { width:min(100vw,calc((100svh - 156px) * .5625)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" aria-hidden="true">
+    <div class="stage" id="stage">
+      <div class="art" id="art">
+        <div class="confetti" id="confetti"></div>
+        <svg class="bunting" id="bunting" viewBox="0 0 720 115" fill="none">
+          <path d="M-20 5 Q360 65 740 5" stroke="#625e58" stroke-width="2"/>
+          <path d="M30 13 L90 21 L57 75 Z" fill="#a53035"/>
+          <path d="M125 24 L185 29 L153 84 Z" fill="#e0ad34"/>
+          <path d="M220 31 L280 34 L249 91 Z" fill="#397f73"/>
+          <path d="M315 35 L375 35 L345 93 Z" fill="#a53035"/>
+          <path d="M410 34 L470 32 L442 90 Z" fill="#e0ad34"/>
+          <path d="M505 29 L565 24 L538 83 Z" fill="#397f73"/>
+          <path d="M600 20 L660 13 L634 75 Z" fill="#a53035"/>
+        </svg>
+        <div class="camera" id="camera"><div id="photos"></div><div id="copy"></div></div>
+        <div class="art-footer" id="art-footer"></div>
+      </div>
+    </div>
+  </div>
+  <main class="story" id="story" aria-label="Cerita ulang tahun">
+    <section class="chapter"><h1>Cala, <em>hari ini harimu!</em></h1><div class="reading-gallery">
+      <figure><img src="public/photos/1.jpeg" alt="Foto masa bayi" loading="lazy"></figure>
+      <figure><img src="public/photos/2.jpeg" alt="Foto bersama keluarga saat masih bayi" loading="lazy"></figure>
+    </div></section>
+    <section class="chapter"><h2>Dulu, kamu muat <em>dalam pelukan kami.</em></h2><div class="reading-gallery">
+      <figure><img src="public/photos/3.jpeg" alt="Foto bersama saat jalan-jalan" loading="lazy"></figure>
+      <figure><img src="public/photos/7.jpeg" alt="Momen pelukan bersama" loading="lazy"></figure>
+      <figure><img src="public/photos/12.jpeg" alt="Foto berdua dengan senyum" loading="lazy"></figure>
+      <figure><img src="public/photos/16.jpeg" alt="Foto bersama mengenakan jas hujan biru" loading="lazy"></figure>
+    </div></section>
+    <section class="chapter"><h2>Sekarang, langkah kecilmu <em>sudah ke mana-mana.</em></h2><div class="reading-gallery">
+      <figure><img src="public/photos/4.jpeg" alt="Berjalan dengan langkah kecil" loading="lazy"></figure>
+      <figure><img src="public/photos/8.jpeg" alt="Foto dengan baju merah" loading="lazy"></figure>
+      <figure><img src="public/photos/9.jpeg" alt="Berjalan di dekat rel kereta" loading="lazy"></figure>
+    </div></section>
+    <section class="chapter"><h2>Teruslah bermain <em>dan nikmati masa kecilmu.</em></h2><div class="reading-gallery">
+      <figure><img src="public/photos/5.jpeg" alt="Bermain di perosotan merah" loading="lazy"></figure>
+      <figure><img src="public/photos/6.jpeg" alt="Duduk di mobil mainan" loading="lazy"></figure>
+      <figure><img src="public/photos/13.jpeg" alt="Bermain air dengan ekspresi ceria" loading="lazy"></figure>
+    </div></section>
+    <section class="chapter"><h2 lang="en">We’re happy to be by your side <em>as you grow.</em></h2><div class="reading-gallery">
+      <figure><img src="public/photos/10.jpeg" alt="Foto berdiri di taman" loading="lazy"></figure>
+      <figure><img src="public/photos/11.jpeg" alt="Tertawa sambil duduk" loading="lazy"></figure>
+      <figure><img src="public/photos/14.jpeg" alt="Duduk di tepi halaman" loading="lazy"></figure>
+    </div></section>
+    <section class="chapter"><h2 lang="en">May you grow up <em>healthy, happy, and kind.</em></h2><div class="reading-gallery">
+      <figure><img src="public/photos/15.jpeg" alt="Mengenakan jaket biru dan topi" loading="lazy"></figure>
+      <figure><img src="public/photos/17.jpeg" alt="Berjalan dengan baju merah dan topi" loading="lazy"></figure>
+      <figure><img src="public/photos/18.jpeg" alt="Duduk sambil melihat ke samping" loading="lazy"></figure>
+    </div></section>
+    <section class="chapter"><h2>Selamat ulang tahun, <em data-recipient>Muhammad Cala Sahabi.</em></h2><p lang="en">We love you.</p><div class="reading-gallery single">
+      <figure><img src="public/photos/19.jpeg" alt="Tersenyum sambil memegang es krim" loading="lazy"></figure>
+    </div></section>
+  </main>
+  <audio id="music" controls preload="auto" src="public/monokrom-60s.mp3" aria-label="Monokrom oleh Tulus, potongan satu menit"></audio>
+  <footer class="scroll-cue" id="scroll-cue" hidden>
+    <p id="scroll-hint">Gulir atau pilih Putar cerita</p>
+    <div class="cue-actions"><button type="button" id="music-toggle" aria-controls="music" aria-pressed="false" disabled hidden>Menyiapkan musik</button><button type="button" id="restart" hidden>Ulang dari awal</button></div>
+    <p id="music-error" class="music-error" role="alert" hidden></p>
+  </footer>
+  <div class="progress-track" role="progressbar" id="progress" aria-label="Perjalanan cerita" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="progress-fill" id="progress-fill"></div></div>
+  <p class="sr-only" role="status" id="status" aria-live="polite"></p>
+  <script>
+  (() => {
+    'use strict';
+    const CONFIG = { recipient: 'Muhammad Cala Sahabi' };
+    const photoStory = [
+      [{file:1,label:'Awal cerita',at:0,position:'50% 38%'}],
+      [{file:2,label:'Bersama',at:0,position:'50% 36%'},{file:12,label:'Berdua',at:8.1,position:'50% 10%'}],
+      [{file:3,label:'Dekat selalu',at:0,position:'50% 30%'},{file:8,label:'Tatapan kecil',at:13.8,position:'50% 42%'}],
+      [{file:7,label:'Pelukan hangat',at:0,position:'50% 43%'},{file:16,label:'Selalu bersama',at:17.3,position:'50% 35%'}],
+      [{file:5,label:'Asyik bermain',at:0,position:'50% 55%'},{file:4,label:'Langkah kecil',at:24.3,position:'50% 60%'}],
+      [{file:13,label:'Main air',at:0,position:'50% 72%'},{file:6,label:'Sopir kecil',at:28.6,position:'50% 40%'}],
+      [{file:11,label:'Tawa lepas',at:0,position:'50% 35%'},{file:17,label:'Penuh semangat',at:37.4,position:'50% 40%'}],
+      [{file:9,label:'Jalan-jalan',at:0,position:'50% 45%'},{file:14,label:'Duduk sebentar',at:44.2,position:'50% 55%'}],
+      [{file:10,label:'Petualangan',at:0,position:'50% 65%'},{file:15,label:'Siap berangkat',at:46,position:'50% 40%'},{file:18,label:'Melihat dunia',at:49.4,position:'45% 35%'}],
+      [{file:19,label:'Senyum hari ini',at:0,position:'48% 40%',zoom:1.16}]
+    ];
+    const boundaries = [0,7,12.5,21.5,32,42,52.5,60];
+    const labels = photoStory.map(variants=>variants[0].label);
+    const chapterNames = ['Hari ini harimu','Kenangan kecil','Bertumbuh','Masa kecil','By your side','Wishes for Cala','Selamat ulang tahun'];
+    const footers = ['','','','','','','We love you.'];
+    const p = (x,y,w,h,angle) => ({x,y,w,h,angle,opacity:1});
+    const layouts = [
+      {1:p(250,490,350,465,7),2:p(65,750,235,310,-10)},
+      {2:p(205,110,310,370,5),3:p(55,900,280,330,-8),4:p(390,900,275,330,9)},
+      {3:p(45,410,305,400,-7),4:p(365,600,300,390,8),5:p(100,895,225,290,-5)},
+      {5:p(125,505,430,545,-5),6:p(470,870,210,275,9)},
+      {7:p(65,550,285,370,-9),8:p(370,745,280,365,7),9:p(45,970,185,240,-4)},
+      {8:p(55,455,330,430,-8),9:p(420,775,245,320,9)},
+      {10:p(175,175,370,485,3)}
+    ];
+    const rows = [
+      [{text:'Cala,',x:57,y:130,size:116},{text:'hari ini',x:61,y:262,size:88,serif:true},{text:'harimu!',x:53,y:354,size:98,accent:true}],
+      [{text:'Dulu, kamu',x:60,y:510,size:80},{text:'muat dalam',x:62,y:605,size:80,serif:true},{text:'pelukan kami.',x:57,y:710,size:76,accent:true}],
+      [{text:'Sekarang,',x:58,y:126,size:82},{text:'langkah kecilmu',x:61,y:225,size:67,serif:true},{text:'sudah ke mana-mana.',x:55,y:312,size:54,accent:true}],
+      [{text:'Teruslah bermain',x:59,y:126,size:66},{text:'dan nikmati',x:60,y:222,size:82,serif:true},{text:'masa kecilmu.',x:53,y:328,size:74,accent:true}],
+      [{text:'We’re happy',x:58,y:140,size:76,light:true},{text:'to be by your side',x:60,y:244,size:59,serif:true,light:true},{text:'as you grow.',x:58,y:348,size:78,light:true}],
+      [{text:'May you grow up',x:59,y:125,size:65},{text:'healthy, happy,',x:61,y:236,size:77,serif:true},{text:'and kind.',x:60,y:1130,size:80,accent:true}],
+      [{text:'Selamat',x:60,y:720,size:88},{text:'ulang tahun,',x:59,y:825,size:84,serif:true,accent:true},{text:CONFIG.recipient.replace(' Cala ','\nCala ')+'.',x:58,y:945,size:68}]
+    ];
+    const $ = id => document.getElementById(id);
+    const root = document.documentElement;
+    const clamp = x => Math.max(0,Math.min(1,x));
+    const smooth = value => { const x=clamp(value); return x*x*x*(x*(x*6-15)+10); };
+    const colors = {paper:[245,240,232],red:[165,48,53],ink:[38,37,34]};
+    const mix = (a,b,t) => 'rgb('+a.map((n,i)=>Math.round(n+(b[i]-n)*t)).join(',')+')';
+    const rest = (index,id) => layouts[index][id] || {x:id%2?-460:930,y:320+id*47,w:260,h:340,angle:id%2?-18:18,opacity:0};
+    function poseAt(time,id) {
+      let index=0;
+      while(index<6 && time>=boundaries[index+1]+1.35) index++;
+      const current=rest(index,id);
+      if(index===6) return current;
+      const next=rest(index+1,id), stagger=(id%3-1)*.055;
+      const amount=smooth((time-boundaries[index+1]+1.15-stagger)/(2.5-stagger));
+      return Object.fromEntries(Object.keys(current).map(key=>[key,current[key]+(next[key]-current[key])*amount]));
+    }
+    function photoWeights(time,variants) {
+      return variants.map((variant,index)=>{
+        const entry=index===0?1:smooth((time-variant.at)/.9);
+        const exit=index+1<variants.length?smooth((time-variants[index+1].at)/.9):0;
+        return entry*(1-exit);
+      });
+    }
+    try {
+      const partyColors=['#a53035','#e0ad34','#397f73'];
+      const seed=n=>{const value=Math.sin(n*12.9898+78.233)*43758.5453;return value-Math.floor(value);};
+      const confetti=Array.from({length:56},(_,i)=>{
+        const node=document.createElement('span');
+        node.className='confetti-piece'+(i%5===0?' ribbon':i%3===0?' round':'');
+        const color=partyColors[i%partyColors.length];
+        node.style.backgroundColor=color;node.style.color=color;
+        $('confetti').append(node);
+        return {node,x:i%3===0?seed(i+1)*700:(i%2?612+seed(i+2)*90:seed(i+2)*95),y:i%3===0?(i%2?1120+seed(i+3)*125:seed(i+3)*95):100+seed(i+3)*1040,phase:seed(i+4)*Math.PI*2,angle:seed(i+5)*360};
+      });
+      const photos=labels.map((label,index)=>{
+        const node=document.createElement('figure');
+        node.className='photo'; node.dataset.photo=String(index+1);
+        const face=document.createElement('div'); face.className='photo-face';
+        const placeholder=document.createElement('div'); placeholder.className='placeholder';
+        const word=document.createElement('span'); word.textContent='Foto';
+        const number=document.createElement('strong'); number.textContent=String(index+1).padStart(2,'0');
+        placeholder.append(word,number); face.append(placeholder);
+        const assets=photoStory[index].map(meta=>{
+          const image=new Image(); image.alt=meta.label; image.decoding='async'; image.dataset.source=String(meta.file);
+          image.style.objectPosition=meta.position;
+          image.style.transformOrigin=meta.position;
+          image.style.transform=`scale(${meta.zoom||1})`;
+          const asset={image,meta,state:'loading'};
+          image.onload=()=>{ asset.state='loaded';schedule(); };
+          image.onerror=()=>{ asset.state='error';placeholder.firstChild.textContent='Foto belum tersedia'; Object.assign(placeholder.firstChild.style,{fontSize:'22px',textAlign:'center',padding:'12px'});schedule(); };
+          image.src=`public/photos/${meta.file}.jpeg`;face.append(image);return asset;
+        });
+        node.dataset.state='loading';
+        node.append(face); $('photos').append(node);
+        return {node,face,assets};
+      });
+      const lines=rows.flatMap((row,index)=>row.map((line,j)=>{
+        const node=document.createElement('div'), text=document.createElement('div');
+        node.className='line'+(line.serif?' serif':'')+(line.accent&&(index===0||index===6)?' celebrate':''); text.className='line-text'; text.textContent=line.text;
+        Object.assign(node.style,{left:line.x+'px',top:line.y+'px',width:(line.width||610)+'px'});
+        Object.assign(text.style,{fontSize:line.size+'px',color:line.light?'#f5f0e8':line.accent?'#a53035':'#262522'});
+        node.append(text); $('copy').append(node);
+        return {node,text,index,delay:j*.17};
+      }));
+      document.querySelectorAll('[data-recipient]').forEach(node=>node.textContent=CONFIG.recipient+'.');
+      const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+      let reading=motionPreference.matches, frame=0, target=0, displayed=0, last=0, phase=-1;
+      let scrollDistance=1, savedProgress=0;
+      const music=$('music'), musicButton=$('music-toggle');
+      let musicReady=false, musicPending=false, playRequest=0, lastAudioScrollY=-1;
+      function updateMusicUi() {
+        musicButton.disabled=!musicReady;
+        if(musicReady) musicButton.textContent=(!music.paused||musicPending)?(reading?'Jeda musik':'Jeda cerita'):(reading?'Putar musik':'Putar cerita');
+        musicButton.setAttribute('aria-pressed',String(!music.paused||musicPending));
+        $('scroll-hint').textContent=reading?(music.paused?'Monokrom · Tulus':'Musik sedang diputar'):!music.paused?'Cerita mengikuti musik':target>.97?'Cerita yang baik terus berlanjut.':'Gulir atau pilih Putar cerita';
+      }
+      function pauseMusic() {
+        playRequest++;music.pause();musicPending=false;updateMusicUi();schedule();
+      }
+      async function toggleMusic() {
+        if(!musicReady) return;
+        if(!music.paused||musicPending) { pauseMusic();return; }
+        $('music-error').hidden=true;
+        if(!reading) {
+          if(target>=.995) { target=displayed=0;lastAudioScrollY=0;window.scrollTo(0,0);render(0); }
+          music.currentTime=clamp(target)*music.duration;
+          lastAudioScrollY=window.scrollY;
+        } else if(music.ended||music.currentTime>=music.duration-.05) music.currentTime=0;
+        const request=++playRequest;
+        musicPending=true;updateMusicUi();
+        try {
+          await music.play();
+          if(request!==playRequest) { music.pause();return; }
+          musicPending=false;updateMusicUi();schedule();
+        } catch(error) {
+          if(request!==playRequest) return;
+          musicPending=false;updateMusicUi();
+          $('music-error').textContent='Musik belum dapat diputar. Tekan Putar cerita untuk mencoba lagi.';
+          $('music-error').hidden=false;
+        }
+      }
+      function render(progress) {
+        const time=2.05+clamp(progress)*56.65;
+        const red=smooth((time-30.8)/2.4)*(1-smooth((time-40.8)/2.4));
+        const party=red+smooth((time-51)/3.5);
+        root.style.setProperty('--surface',mix(colors.paper,colors.red,red));
+        root.style.setProperty('--foreground',mix(colors.ink,colors.paper,red));
+        $('art').dataset.time=time.toFixed(3);
+        $('camera').style.transform=`translate3d(${Math.sin(time*.13)*5}px,${Math.cos(time*.17)*7}px,0) scale(${1.012+Math.sin(time*.23)*.011})`;
+        $('bunting').style.transform=`translateY(${Math.sin(time*.18)*5}px) rotate(${Math.sin(time*.12)*.6}deg)`;
+        confetti.forEach(({node,x,y,phase,angle},i)=>{
+          const drift=Math.sin(time*.28+phase), lift=Math.cos(time*.2+phase);
+          node.style.transform=`translate3d(${x+drift*(12+party*24)}px,${y+lift*(18+party*35)}px,0) rotate(${angle+time*(i%2?9:-7)}deg) scale(${.75+party*.45})`;
+          node.style.opacity=.5+party*.4;
+          node.style.backgroundColor=mix([[165,48,53],[224,173,52],[57,127,115]][i%3],[[244,198,180],[238,209,124],[185,213,196]][i%3],red);
+          node.style.color=node.style.backgroundColor;
+        });
+        photos.forEach(({node,face,assets},index)=>{
+          const id=index+1, pose=poseAt(time,id);
+          const x=pose.x+Math.sin(time*.42+id*1.7)*9, y=pose.y+Math.cos(time*.34+id*1.3)*12;
+          Object.assign(node.style,{width:pose.w+'px',height:pose.h+'px',opacity:pose.opacity,visibility:pose.opacity<.001?'hidden':'visible',transform:`translate3d(${x}px,${y}px,0) rotate(${pose.angle+Math.sin(time*.29+id)*1.1}deg)`,zIndex:id});
+          const mono=.25*(1-smooth((time-2-id*.15)/12));
+          face.style.backgroundColor=mix([[244,198,180],[185,213,196],[238,209,124]][id%3],[216,213,207],mono);
+          const weights=photoWeights(time,photoStory[index]);
+          let total=assets.reduce((sum,asset,i)=>sum+(asset.state==='loaded'?weights[i]:0),0);
+          if(total<.001) {
+            const fallback=assets.findIndex(asset=>asset.state==='loaded');
+            if(fallback>=0) { weights.fill(0);weights[fallback]=1;total=1; }
+          }
+          node.classList.toggle('loaded',total>.001);
+          node.dataset.state=assets.every(asset=>asset.state==='loaded')?'loaded':assets.some(asset=>asset.state==='loading')?'loading':'error';
+          let strongest=-1,shown=0;
+          assets.forEach((asset,i)=>{
+            const opacity=asset.state==='loaded'&&total>.001?weights[i]/total:0;
+            asset.image.style.opacity=opacity;
+            asset.image.style.filter=`grayscale(${mono})`;
+            if(opacity>strongest) { strongest=opacity;shown=i; }
+          });
+          node.dataset.currentPhoto=String(assets[shown].meta.file);
+        });
+        lines.forEach(({node,text,index,delay})=>{
+          const entry=smooth((time-boundaries[index]-.15-delay)/1.05);
+          const exit=smooth((time-boundaries[index+1]+.9-delay*.2)/.9);
+          node.style.opacity=entry*(1-exit);
+          node.style.visibility=entry>0&&exit<1?'visible':'hidden';
+          node.style.transform=`translate3d(${Math.sin(time*.15)*3}px,${Math.cos(time*.19)*4}px,0)`;
+          text.style.transform=`translateY(${(1-entry)*100-exit*60}%) scale(${1+(1-entry)*.035})`;
+        });
+        const nextPhase=Math.min(6,boundaries.slice(1).findIndex(end=>time<end));
+        const footerOpacity=smooth((time-boundaries[nextPhase]-.8)/.8)*(1-smooth((time-boundaries[nextPhase+1]+.8)/.8));
+        $('art-footer').textContent=footers[nextPhase];
+        $('art-footer').style.opacity=footerOpacity;
+        $('art-footer').style.top='1130px';
+        $('art-footer').style.fontSize=nextPhase===6?'44px':'28px';
+        $('art-footer').lang='en';
+        $('progress-fill').style.transform=`scaleX(${progress})`;
+        $('progress').setAttribute('aria-valuenow',String(Math.round(progress*100)));
+        $('restart').hidden=progress<.97||reading;
+        updateMusicUi();
+        if(phase!==nextPhase) { phase=nextPhase; $('status').lang=phase===4||phase===5?'en':'id';$('status').textContent=chapterNames[phase]; }
+      }
+      function tick(now) {
+        frame=0;
+        if(reading||document.hidden) return;
+        if(!music.paused&&!music.ended) {
+          target=displayed=clamp(music.currentTime/music.duration);
+          lastAudioScrollY=Math.round(target*scrollDistance);
+          window.scrollTo(0,lastAudioScrollY);
+          render(displayed);last=0;frame=requestAnimationFrame(tick);return;
+        }
+        const dt=last?Math.min(now-last,64):16;
+        last=now;
+        displayed+=(target-displayed)*(1-Math.exp(-dt/75));
+        if(Math.abs(displayed-target)<.00005) displayed=target;
+        render(displayed);
+        if(displayed!==target) frame=requestAnimationFrame(tick);
+        else last=0;
+      }
+      function schedule() { if(!root.classList.contains('video-export')&&!frame&&!reading&&!document.hidden) frame=requestAnimationFrame(tick); }
+      function updateScroll() {
+        if(!reading&&!music.paused) {
+          if(Math.abs(window.scrollY-lastAudioScrollY)<=2) return;
+          pauseMusic();
+        }
+        target=clamp(window.scrollY/scrollDistance);
+        schedule();
+      }
+      function measure() {
+        if(reading) return;
+        const width=$('stage').getBoundingClientRect().width;
+        $('art').style.transform=`scale(${width/720})`;
+        scrollDistance=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+        updateScroll();
+      }
+      function setReading(value) {
+        pauseMusic();
+        if(value&&!reading) savedProgress=target;
+        reading=value;
+        root.classList.toggle('reading-mode',reading);
+        if(frame) cancelAnimationFrame(frame);
+        frame=0;last=0;
+        if(reading) {
+          root.style.setProperty('--surface','#f5f0e8');root.style.setProperty('--foreground','#262522');
+          window.scrollTo(0,0);
+        } else {
+          measure();
+          window.scrollTo(0,savedProgress*scrollDistance);
+          target=displayed=savedProgress; render(displayed);
+        }
+        $('restart').hidden=reading||displayed<.97;
+        updateMusicUi();
+      }
+      if(root.classList.contains('video-export')) {
+        music.removeAttribute('src');music.load();music.remove();
+        root.classList.add('enhanced');reading=false;
+        $('art').style.transform=`scale(${$('stage').getBoundingClientRect().width/720})`;
+        window.__birthdayRender=seconds=>{
+          $('art').style.transform=`scale(${$('stage').getBoundingClientRect().width/720})`;
+          render(clamp(seconds/60));
+        };
+        window.__birthdayReady=Promise.all(photos.flatMap(photo=>photo.assets.map(asset=>asset.image.decode()))).then(()=>{
+          photos.forEach(photo=>photo.assets.forEach(asset=>asset.state='loaded'));
+          render(0);
+        });
+        render(0);
+        return;
+      }
+      $('restart').addEventListener('click',()=>{pauseMusic();music.currentTime=0;window.scrollTo({top:0,behavior:motionPreference.matches?'auto':'smooth'});});
+      musicButton.addEventListener('click',toggleMusic);
+      music.addEventListener('loadedmetadata',()=>{musicReady=Number.isFinite(music.duration)&&music.duration>0;updateMusicUi();});
+      music.addEventListener('play',()=>{updateMusicUi();schedule();});
+      music.addEventListener('pause',()=>{musicPending=false;updateMusicUi();schedule();});
+      music.addEventListener('ended',()=>{
+        musicPending=false;
+        if(!reading) { target=displayed=1;lastAudioScrollY=scrollDistance;window.scrollTo(0,scrollDistance);render(1); }
+        updateMusicUi();
+      });
+      music.addEventListener('error',()=>{
+        musicReady=false;musicPending=false;musicButton.textContent='Musik tidak tersedia';updateMusicUi();
+        $('music-error').textContent='File musik gagal dimuat. Cerita tetap bisa digulir.';$('music-error').hidden=false;
+      });
+      const interruptMusic=()=>{if(!reading&&(!music.paused||musicPending))pauseMusic();};
+      addEventListener('wheel',interruptMusic,{passive:true});
+      addEventListener('touchstart',interruptMusic,{passive:true});
+      addEventListener('keydown',event=>{
+        if(event.key===' '&&event.target.closest('button'))return;
+        if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))interruptMusic();
+      });
+      if(music.readyState>=1) musicReady=Number.isFinite(music.duration)&&music.duration>0;
+      motionPreference.addEventListener('change',event=>setReading(event.matches));
+      addEventListener('scroll',updateScroll,{passive:true});
+      addEventListener('resize',measure,{passive:true});
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden) { pauseMusic();if(frame)cancelAnimationFrame(frame);frame=0;last=0; }
+        else { measure();schedule(); }
+      });
+      root.classList.add('enhanced');
+      $('scroll-cue').hidden=false; $('progress').hidden=false;musicButton.hidden=false;
+      setReading(reading);
+      if(!reading) { measure();target=displayed=clamp(window.scrollY/scrollDistance);render(displayed); }
+    } catch(error) {
+      root.classList.remove('enhanced','reading-mode');
+      $('scroll-cue').hidden=true; $('progress').hidden=true;
+      $('status').textContent='Animasi tidak termuat. Cerita tetap bisa dibaca di halaman ini.';
+      console.error('Animasi cerita tidak dapat dimulai.',error);
+    }
+  })();
+  </script>
+</body>
+</html>

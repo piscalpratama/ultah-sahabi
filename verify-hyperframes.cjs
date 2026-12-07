@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+
+const root = __dirname;
+const video = path.join(root, 'out/cala-ulang-tahun-tanpa-musik.mp4');
+const ffprobe = path.join(root, 'out/hyperframes-tools/node_modules/ffprobe-static/bin/win32/x64/ffprobe.exe');
+const ffmpeg = path.join(root, 'out/hyperframes-tools/node_modules/ffmpeg-static/ffmpeg.exe');
+const metadata = JSON.parse(execFileSync(ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', video], {encoding: 'utf8'}));
+assert.equal(metadata.streams.length, 1, 'Output must contain only the silent video stream');
+const stream = metadata.streams[0];
+assert.equal(stream.codec_type, 'video');
+assert.equal(stream.codec_name, 'h264');
+assert.equal(stream.width, 1080);
+assert.equal(stream.height, 1920);
+assert.equal(stream.avg_frame_rate, '60/1');
+assert.equal(Number(stream.nb_frames), 3600);
+assert(Math.abs(Number(metadata.format.duration) - 60) < 0.02);
+execFileSync(ffmpeg, ['-v', 'error', '-xerror', '-i', video, '-f', 'null', '-'], {stdio: 'pipe'});
+const picks = [0, 540, 960, 1560, 2160, 2760, 3540].map(frame => `eq(n,${frame})`).join('+');
+execFileSync(ffmpeg, ['-y', '-v', 'error', '-i', video, '-vf', `select='${picks}',scale=270:480,tile=7x1`, '-frames:v', '1', path.join(root, 'out/hyperframes-video-review.jpg')]);
+const result = {passed: true, renderer: 'Hyperframes 0.10.18', width: stream.width, height: stream.height, fps: 60, frames: Number(stream.nb_frames), seconds: Number(metadata.format.duration), audioStreams: 0, fullDecode: true, bytes: fs.statSync(video).size};
+fs.writeFileSync(path.join(root, 'out/hyperframes-validation.json'), JSON.stringify(result, null, 2) + '\n');
+console.log(JSON.stringify(result, null, 2));

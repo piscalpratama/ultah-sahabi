@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Ulang tahun Cala, tanpa musik</title>
+  <style>
+    html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#f5f0e8; }
+    #birthday { position:relative; width:1080px; height:1920px; overflow:hidden; }
+    #story-frame { border:0; width:1080px; height:1920px; display:block; }
+  </style>
+  <script src="public/gsap.min.js"></script>
+</head>
+<body>
+  <div id="birthday" data-composition-id="birthday" data-width="1080" data-height="1920" data-duration="60" data-fps="60">
+    <iframe id="story-frame" class="clip" data-start="0" data-duration="60" data-track-index="0" src="scroll.html?video=1" title="Cerita ulang tahun Muhammad Cala Sahabi"></iframe>
+  </div>
+  <script>
+    const storyFrame=document.getElementById('story-frame');
+    const clock={seconds:0};
+    const paint=()=>storyFrame.contentWindow.__birthdayRender?.(clock.seconds);
+    const timeline=gsap.timeline({paused:true});
+    timeline.to(clock,{seconds:60,duration:60,ease:'none',onUpdate:paint},0);
+    window.__timelines=window.__timelines||{};
+    window.__timelines.birthday=timeline;
+    storyFrame.addEventListener('load',async()=>{
+      await storyFrame.contentWindow.__birthdayReady;
+      paint();
+    });
+  </script>
+</body>
+</html>

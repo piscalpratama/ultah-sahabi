@@ -1,0 +1,18 @@
+{
+  "name": "monokrom-birthday-draft",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "render": "remotion render src/index.tsx Birthday out/monokrom-birthday-draft.mp4 --codec=h264 --crf=19 --concurrency=2",
+    "still": "remotion still src/index.tsx Birthday out/poster.png --frame=1320",
+    "render:portrait": "remotion render src/index.tsx BirthdayPortrait out/monokrom-birthday-portrait.mp4 --codec=h264 --crf=19 --concurrency=2 --log=error",
+    "still:portrait": "remotion still src/index.tsx BirthdayPortrait out/portrait-poster.png --frame=3360"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  }
+}

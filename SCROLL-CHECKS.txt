@@ -1,0 +1,155 @@
+ANTISLOP DELIVERY GATE: PASS
+Latest video export: Hyperframes, silent, 60 seconds, 1080x1920 at 60fps. Export review and detector limitations are recorded in HYPERFRAMES-REVIEW.md. The MP4 passes full decode and has zero audio streams; website controls are omitted from video export only.
+Mode: selama pembuatan, dipilih pengguna.
+Target: scroll.html
+Reference: existing portrait birthday video.
+Design Read: festive birthday photo collage, ENERGY 3 / RHYTHM 3 / MOTION 3, following the user's request for a more festive revision.
+
+HARD GATE
+R-02 PASS: no em dash in page copy.
+R-03 PASS: document scrollWidth did not exceed viewport width at 1280x900 and 320x740. Art intentionally clips traveling photos inside the portrait stage, matching the video.
+R-17 PASS: no displayed statistics or invented dates. The removed header remains absent; nineteen supplied assets are verified by the coverage check.
+R-18 PASS: no testimonials.
+R-23 PASS: all nineteen photos supplied by the user are used; recipient name Muhammad Cala Sahabi was supplied explicitly by the user.
+R-24 PASS: no nonexistent navigation destinations.
+R-25 PASS: full-state text color pairs meet 4.5:1; refreshed photo-placeholder pairs measure at least 5.60:1, with charcoal on print paper at 15.08:1. Controls remain on paper surfaces during background changes.
+R-26 PASS: remaining music and restart controls have working handlers. The requested reading toggle was removed from markup, styling and JavaScript references.
+R-27 PASS: all nineteen animated images loaded successfully. Loading and error branches retain an available photo or placeholder; image weights normalize across available assets. No external data service is used.
+R-28 PASS: no FAQ.
+R-32 PASS: native buttons and document scrolling; PageDown, PageUp, End and Home exercised; visible focus outline observed.
+R-33 PASS: UI written directly in scroll.html using source patches, without a rewriting helper script.
+R-34 PASS: one reference palette; no theme toggle or incomplete alternate theme.
+R-35 PASS: page served and opened; desktop/mobile layouts, reverse scroll, end state, music and restart exercised. Reading fallback exercised before its toggle was removed; automatic preference handling preserved. Final browser warning/error logs empty.
+R-36 PASS: no invented performance, customer or compliance claims.
+R-37 PASS: visual direction from the existing portrait composition, recorded in SCROLL-DESIGN.md.
+R-38 PASS: seven user-approved birthday messages match animated and reading versions; all photos come from the user's supplied folder and image alternative text describes visible moments. No fabricated recipient identity.
+
+PURPOSE GATE
+R-01 PASS: no gradient or glow. Burgundy background identifies the celebration chapter from the video.
+R-04 PASS: no generic decorative icons; flat bunting and confetti explicitly communicate the requested birthday celebration.
+R-06 PASS: Arial bold and Georgia retain the video's statement/memory contrast; reasons recorded in SCROLL-DESIGN.md.
+R-07 PASS: no generic grid or blueprint background.
+R-08 PASS: no decorative button arrows.
+R-09 PASS: no capsule badges or obsolete draft labels.
+R-10 PASS: no glassmorphism.
+R-12 PASS: soft offset shadows only on photo prints communicate their overlapping layers.
+R-13 PASS: no glow.
+R-14 PASS: photo sizes and arrangements vary across the seven existing narrative beats.
+R-19 PASS: shared photos morph with scroll, which is the requested interaction; no continuous idle animation loop.
+R-22 PASS: no stock illustration or invented portrait.
+
+LIVELINESS
+PASS: ENERGY 3 / RHYTHM 3 / MOTION 3 declared in SCROLL-DESIGN.md for the festive revision.
+PASS: bold typography, seven asymmetric arrangements and scroll choreography realize these dials.
+PASS: one portrait story is the central focal region.
+PASS: whitespace separates titles from photo clusters and the closing greeting.
+PASS: burgundy highlights key words and the celebration chapter.
+PASS: paper prints and serif/sans contrast repeat the existing video's visual motif.
+PASS: Design Read recorded before authoring the page.
+
+CRAFTSMANSHIP AND CONSISTENCY
+C-1 PASS: palette, typography, layout, shadows and motion have recorded reasons.
+C-2 PASS: both controls have exercised behavior.
+C-3 PASS: only the seven existing birthday story beats and reading alternative are present.
+C-4 PASS: desktop/mobile no-overflow checks and native keyboard paths passed; reading mode preserves all copy without spatial motion.
+C-5 PASS: recipient name and photos are user-supplied; birthday messages follow the approved wording, with no unsupported claims.
+R-05 PASS: no generic marketing-page scaffold.
+R-11 PASS: controls use a restrained 3px corner radius; photos retain print geometry.
+R-15 PASS: controls name actions: Putar cerita, Jeda cerita and Ulang dari awal; reading fallback uses Putar musik and Jeda musik.
+R-16 PASS: no AI marketing buzzwords.
+R-20 PASS: visual identity follows this birthday collage, not a generic product template.
+R-21 PASS: light paper palette explicitly follows the source video.
+R-29 PASS: paper, charcoal and burgundy for text/UI; gold and green are confined to birthday decorations. Photographs retain their original colors.
+R-30 PASS: no unrelated product interface copied.
+R-31 PASS: major design decisions documented in SCROLL-DESIGN.md.
+
+OTHER VERIFICATION
+JavaScript syntax compilation: passed.
+External code/style/network dependencies: zero in the shipped draft.
+Browser forward scroll: progress 39, time 24.064.
+Browser reverse scroll: progress 29, time 18.560.
+Browser end: progress 100, time 58.700; restart visible.
+Browser restart: progress 0, time 2.050.
+Mobile controls: reading toggle height 54px; restart height 44px; no document horizontal overflow.
+Reading mode: all seven chapters visible in document flow, restored animation mode successfully.
+Final preview: initial composition, progress 0, animation mode active.
+
+DETECTOR REVIEW
+Mechanical detector ran once. Its cream-palette and Arial warnings are intentional matches to the user's existing video, documented in SCROLL-DESIGN.md. Reading-mode serif emphasis was changed to roman after its italic-display warning.
+
+FESTIVE REVISION: PASS
+Purpose: user requested a more festive appearance on the existing HTML.
+Added: one flat bunting graphic, 56 margin-biased confetti pieces, paper tape on photo prints, brighter existing photo materials, and a yellow underline on celebratory text.
+Motion: confetti positions, rotation, size and color are continuous functions of scroll. No autonomous particle clock or per-frame element creation.
+Syntax: refreshed inline JavaScript compiled successfully.
+Contrast: placeholder text on peach 5.69:1, mint 5.60:1, yellow 5.88:1.
+Mobile 320x740: no document horizontal overflow, 56 confetti nodes present, end time 58.700 and progress 100. Closing text visually inspected.
+Reverse scroll: progress decreased to 91 and time to 53.779.
+Reading toggle: decorative stage hidden in reading mode; animation restored successfully.
+Desktop 1280x900: no document horizontal overflow. Final preview restored to beginning and temporary viewport override cleared.
+Console: no warning/error messages after the revision.
+Detector: only Arial and cream-palette advisories remain; both deliberately retain the existing reference design.
+
+VERIFICATION LIMITS
+Tests used the local HTTP preview. The embedded browser blocks the file URL protocol, so direct file opening was not exercised there. The single HTML contains its CSS and JavaScript without external dependencies.
+Reduced-motion preference branch reviewed in source; the same reading-mode behavior was exercised with its visible toggle. No OS preference was changed.
+All nineteen supplied photos have been loaded and their opening, middle and closing compositions visually inspected. Original photo bytes are preserved. The supplied name and music are now integrated in the HTML. Physical mobile devices were not tested; responsive checks used browser viewport overrides.
+
+REAL PHOTO INTEGRATION: PASS
+Source: user-selected folder 8des, files 1.jpeg through 19.jpeg.
+Assets: nineteen copied JPEGs match the source SHA-256 hashes exactly.
+Structure: ten persistent frames, ten main photos and nine supporting photo variants. Supporting images crossfade over a 0.9-second virtual timeline interval.
+Coverage: verify-photo-story.cjs checks all nineteen unique sources, all nineteen reading-mode images, normalized crossfade weights, and visible dwell. The shortest clear virtual-timeline dwell is 1.65 seconds; actual viewing time follows the user's scroll pace.
+Opening: photo 1; closing: photo 19. Photo 19 has a modest CSS focal crop for a clearer smile; original file is unchanged.
+Browser: nineteen animated images report complete with positive natural widths; closing frame identifies photo 19 at progress 100.
+Visual inspection: opening baby/family pair; middle variants 8 and 16 with photo 5; closing smile; mobile reading gallery.
+Mobile 320x740: no document horizontal overflow; reading mode uses one 257px gallery column and contains all nineteen images.
+Desktop 1280x900: no document horizontal overflow; all images loaded; temporary viewport override reset at handoff.
+Console: zero warning/error messages.
+Packaging: ZIP includes scroll.html, CARA-BUKA.txt and public/photos/1.jpeg through 19.jpeg. Paths are relative for offline use.
+
+NAME AND MUSIC INTEGRATION: PASS
+Name: Muhammad Cala Sahabi, matching the user's spelling. Full name appears in document title, readable gallery heading and two-line animated closing.
+Audio: user-supplied MP3, original duration 212.845714 seconds. Export uses source seconds 37-97; output is stereo MP3, 44.1 kHz, approximately 60 seconds, with soft entry/exit fades. Original source file is unchanged.
+Decode: the entire prepared audio clip decoded successfully with FFmpeg.
+Browser metadata: duration 60.000 seconds; seekable range [0,60]; no media error.
+Play: currentTime advanced to 6.424 seconds with native scroll progress 11 and button Jeda cerita.
+Manual control: PageDown paused music at 6.446 seconds and allowed independent scrolling.
+Resume/end: playback resumed at 54.416 seconds from the chosen scroll position and ended naturally at 60.000 seconds, with ended=true and story progress 100.
+Reading mode: Putar musik played with reading=true and scrollY=0; Jeda musik paused successfully; returning to animation restored its controls.
+Restart: Ulang dari awal reset audio currentTime to 0.
+Mobile 320x740: no horizontal overflow; full animated name fits inside the viewport; music and restart controls are 44px high, reading toggle 54px.
+Console: no warning or error messages after final testing.
+Preview infrastructure: previous simple server was replaced by the task-owned loopback-only range-aware preview. Initial and middle audio range requests return 206 with correct bytes; an out-of-range request returns 416.
+Autoplay: audio starts only after the user's button press; hiding the page pauses it.
+Packaging: newest ZIP adds public/monokrom-60s.mp3 to the HTML, instructions and nineteen JPEGs. Extract the entire archive before opening scroll.html.
+
+CAPTION AND HEADER CLEANUP: PASS
+Requested removals: all photo captions, Untuk Cala / 19 foto kenangan header, and Baca tanpa animasi button.
+Source: removed all figcaption nodes, caption render writes, toolbar markup/styles, and reading-toggle JavaScript references.
+Browser: caption count 0, toolbar absent, reading-toggle absent, all nineteen photo assets loaded successfully.
+Appearance: equal paper margins replace the caption strip; opening and closing photo crops inspected.
+Mobile 320x740: no document horizontal overflow; full closing name remains readable.
+Music: play and pause re-tested successfully after removal of the controls.
+Accessibility: meaningful image alt text and automatic reduced-motion/no-script reading fallback preserved.
+Console: no warning/error messages.
+Copy scope: seven lyric-independent messages approved in chat have now been applied; see final-copy verification below.
+
+FINAL APPROVED COPY: PASS
+Canonical wording: verify-photo-story.cjs compares all seven animated scenes and reading chapters against the exact approved text, including scene 4 and the English scenes 5-6.
+Closing: Selamat ulang tahun, Muhammad Cala Sahabi. We love you.
+Timing: scene 2 receives one additional second; scene 3 retains nine seconds. Background song remains independent of the prose.
+Layout correction: masa kecilmu. reduced from 82 to 74 design pixels to remove an unintended wrap. Browser measured 75px height against 75.48px line height; all other single lines also occupy one line. The recipient name intentionally uses two lines.
+Mobile 320x740: all seven compositions visually inspected, no horizontal overflow, all nineteen photos loaded, removed header/captions/toggle absent.
+Desktop 1280x900: no horizontal overflow, closing greeting and love message fit; all line heights checked.
+Controls: music played from the selected story position (currentTime 27.803314, paused=false), paused successfully, and restart reset audio to 0. Temporary viewport override removed.
+Console: zero warning/error messages in the final browser check.
+Coverage: nineteen unique photos; nineteen reading images; shortest clear virtual-timeline dwell 1.65 seconds; JavaScript compilation passed.
+
+ANTISLOP FINAL REVIEW: PASS
+Scope: core antislop, UI and copywriting rules applied during implementation. The four delivery-gate blocks above were reviewed against the final source.
+Copy: approved words retained exactly; old narrative footers removed except the approved We love you. No added slogans, captions, lyrics or unsupported claims.
+Layout and motion: one portrait collage, varied photo arrangements, structural whitespace, continuous reversible scroll movement, automatic reduced-motion alternative.
+Contrast: charcoal/paper 13.51:1, burgundy/paper and paper/burgundy 6.02:1. Existing placeholder contrast remains at least 5.60:1.
+Detector: ran once on the final UI source; reported only two warnings, Arial and cream/beige background. Both retain the established birthday-video direction, with reasons recorded in SCROLL-DESIGN.md. No detector errors.
+Limits: browser viewport testing, not physical phones. Direct file opening remains untested in the embedded browser; the ZIP contains all relative assets for offline opening.
