@@ -1,4 +1,5 @@
 Foto HTML terbaru: photos/1.jpeg sampai photos/19.jpeg, dari foto yang disediakan pengguna.
 Audio HTML: monokrom-60s.mp3, potongan satu menit dari MP3 pengguna. Render Hyperframes tidak memakai audio ini.
 gsap.min.js: GSAP 3.14.2 untuk timeline Hyperframes; informasi lisensi berada di header file.
+fonts/Caveat.ttf dan fonts/SpecialElite-Regular.ttf: font kolase kertas dari repositori Google Fonts. Teks lisensi asli ada di folder yang sama.
 Nama photo-01.jpg sampai photo-10.jpg dan monokrom.mp3 hanya berlaku untuk draft Remotion lama di src/.

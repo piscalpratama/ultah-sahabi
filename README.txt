@@ -1,7 +1,8 @@
 DRAFT VIDEO ULANG TAHUN - MONOKROM / TULUS
 
 VIDEO HYPERFRAMES TERBARU, TANPA MUSIK
-Output: out/cala-ulang-tahun-tanpa-musik.mp4.
+Output terbaru dengan tipografi scrapbook: out/cala-scrapbook-tanpa-musik.mp4.
+Video sebelumnya: out/cala-ulang-tahun-tanpa-musik.mp4.
 Durasi tepat 60 detik, 1080 x 1920 (9:16), 60 fps, H.264, tanpa jalur audio.
 Foto dan naskah menggunakan versi HTML yang telah disetujui.
 index.html menjadi komposisi Hyperframes dan memakai renderer scroll.html dalam mode video.

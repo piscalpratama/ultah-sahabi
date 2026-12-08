@@ -9,6 +9,8 @@
   <script>if(new URLSearchParams(location.search).has('video'))document.documentElement.classList.add('video-export');</script>
   <link rel="icon" href="data:,">
   <style>
+    @font-face { font-family:'Cala Hand'; src:url('public/fonts/Caveat.ttf') format('truetype'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Cala Type'; src:url('public/fonts/SpecialElite-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
     :root { color-scheme:light; --paper:#f5f0e8; --ink:#262522; --red:#a53035; --surface:var(--paper); --foreground:var(--ink); }
     * { box-sizing:border-box; }
     html { scrollbar-color:var(--red) var(--paper); scrollbar-gutter:stable; }
@@ -45,6 +47,12 @@
     .line.celebrate .line-text { width:max-content; }
     .line.celebrate .line-text::after { content:""; position:absolute; left:0; right:0; bottom:0; height:.22em; background:#eed17c; transform:rotate(-1deg); z-index:-1; }
     .line.serif .line-text { font-family:Georgia,serif; font-weight:400; letter-spacing:-.025em; }
+    .line.scrapbook { overflow:visible; padding:12px 0 16px; }
+    .line.scrapbook .line-text { display:flex; align-items:center; gap:12px; width:max-content; letter-spacing:0; white-space:nowrap; }
+    .paper-word { display:inline-block; padding:.02em .13em .04em; line-height:1.05; color:var(--ink); box-shadow:2px 5px 9px #26252222; transform-origin:50% 65%; }
+    .paper-word.hand { background:#eed17c; font-family:'Cala Hand','Comic Sans MS',cursive; font-size:1.1em; font-weight:700; transform:rotate(-3deg); }
+    .paper-word.type { background:#f4c6b4; font-family:'Cala Type','Courier New',monospace; font-size:.82em; font-weight:400; transform:rotate(2deg); }
+    .paper-word.serif { background:#b9d5c4; font-family:Georgia,serif; font-size:.92em; font-weight:700; transform:rotate(-2deg); }
     .art-footer { position:absolute; left:62px; right:62px; top:1125px; z-index:25; font-size:28px; line-height:1.35; }
     .scroll-cue { position:fixed; left:20px; right:20px; bottom:max(18px, env(safe-area-inset-bottom)); z-index:40; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 8px; font-size:14px; color:var(--ink); background:var(--paper); }
     .scroll-cue p { margin:0; min-width:0; }
@@ -185,13 +193,13 @@
       {10:p(175,175,370,485,3)}
     ];
     const rows = [
-      [{text:'Cala,',x:57,y:130,size:116},{text:'hari ini',x:61,y:262,size:88,serif:true},{text:'harimu!',x:53,y:354,size:98,accent:true}],
+      [{text:'Cala,',x:57,y:112,size:108,notes:['hand']},{text:'hari ini',x:61,y:262,size:88,serif:true},{text:'harimu!',x:53,y:354,size:98,accent:true,notes:['type']}],
       [{text:'Dulu, kamu',x:60,y:510,size:80},{text:'muat dalam',x:62,y:605,size:80,serif:true},{text:'pelukan kami.',x:57,y:710,size:76,accent:true}],
       [{text:'Sekarang,',x:58,y:126,size:82},{text:'langkah kecilmu',x:61,y:225,size:67,serif:true},{text:'sudah ke mana-mana.',x:55,y:312,size:54,accent:true}],
-      [{text:'Teruslah bermain',x:59,y:126,size:66},{text:'dan nikmati',x:60,y:222,size:82,serif:true},{text:'masa kecilmu.',x:53,y:328,size:74,accent:true}],
-      [{text:'We’re happy',x:58,y:140,size:76,light:true},{text:'to be by your side',x:60,y:244,size:59,serif:true,light:true},{text:'as you grow.',x:58,y:348,size:78,light:true}],
+      [{text:'Teruslah bermain',x:59,y:126,size:66},{text:'dan nikmati',x:60,y:222,size:82,serif:true},{text:'masa kecilmu.',x:53,y:328,size:74,accent:true,notes:['serif','hand']}],
+      [{text:'We’re happy',x:58,y:120,size:76,light:true,notes:['type','hand']},{text:'to be by your side',x:60,y:244,size:59,serif:true,light:true},{text:'as you grow.',x:58,y:348,size:78,light:true}],
       [{text:'May you grow up',x:59,y:125,size:65},{text:'healthy, happy,',x:61,y:236,size:77,serif:true},{text:'and kind.',x:60,y:1130,size:80,accent:true}],
-      [{text:'Selamat',x:60,y:720,size:88},{text:'ulang tahun,',x:59,y:825,size:84,serif:true,accent:true},{text:CONFIG.recipient.replace(' Cala ','\nCala ')+'.',x:58,y:945,size:68}]
+      [{text:'Selamat',x:60,y:720,size:88},{text:'ulang tahun,',x:59,y:825,size:84,serif:true,accent:true,notes:['hand','type']},{text:CONFIG.recipient.replace(' Cala ','\nCala ')+'.',x:58,y:945,size:68}]
     ];
     const $ = id => document.getElementById(id);
     const root = document.documentElement;
@@ -251,7 +259,12 @@
       });
       const lines=rows.flatMap((row,index)=>row.map((line,j)=>{
         const node=document.createElement('div'), text=document.createElement('div');
-        node.className='line'+(line.serif?' serif':'')+(line.accent&&(index===0||index===6)?' celebrate':''); text.className='line-text'; text.textContent=line.text;
+        node.className='line'+(line.serif?' serif':'')+(line.notes?' scrapbook':line.accent&&(index===0||index===6)?' celebrate':''); text.className='line-text';
+        if(line.notes) line.text.split(' ').forEach((word,wordIndex)=>{
+          if(wordIndex) text.append(document.createTextNode(' '));
+          const paper=document.createElement('span');paper.className='paper-word '+line.notes[wordIndex];paper.textContent=word;text.append(paper);
+        });
+        else text.textContent=line.text;
         Object.assign(node.style,{left:line.x+'px',top:line.y+'px',width:(line.width||610)+'px'});
         Object.assign(text.style,{fontSize:line.size+'px',color:line.light?'#f5f0e8':line.accent?'#a53035':'#262522'});
         node.append(text); $('copy').append(node);
@@ -413,7 +426,7 @@
           $('art').style.transform=`scale(${$('stage').getBoundingClientRect().width/720})`;
           render(clamp(seconds/60));
         };
-        window.__birthdayReady=Promise.all(photos.flatMap(photo=>photo.assets.map(asset=>asset.image.decode()))).then(()=>{
+        window.__birthdayReady=Promise.all([document.fonts.ready,...photos.flatMap(photo=>photo.assets.map(asset=>asset.image.decode()))]).then(()=>{
           photos.forEach(photo=>photo.assets.forEach(asset=>asset.state='loaded'));
           render(0);
         });

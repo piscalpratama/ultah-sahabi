@@ -27,12 +27,12 @@ R-38 PASS: seven user-approved birthday messages match animated and reading vers
 PURPOSE GATE
 R-01 PASS: no gradient or glow. Burgundy background identifies the celebration chapter from the video.
 R-04 PASS: no generic decorative icons; flat bunting and confetti explicitly communicate the requested birthday celebration.
-R-06 PASS: Arial bold and Georgia retain the video's statement/memory contrast; reasons recorded in SCROLL-DESIGN.md.
+R-06 PASS: Arial bold and Georgia retain the video's statement/memory contrast; selected scrapbook words use local Caveat and Special Elite for the user-approved handwritten/typewriter effect. Font roles are recorded in SCROLL-DESIGN.md.
 R-07 PASS: no generic grid or blueprint background.
 R-08 PASS: no decorative button arrows.
 R-09 PASS: no capsule badges or obsolete draft labels.
 R-10 PASS: no glassmorphism.
-R-12 PASS: soft offset shadows only on photo prints communicate their overlapping layers.
+R-12 PASS: soft offset shadows on photo prints and selected word slips explain their overlapping paper layers.
 R-13 PASS: no glow.
 R-14 PASS: photo sizes and arrangements vary across the seven existing narrative beats.
 R-19 PASS: shared photos morph with scroll, which is the requested interaction; no continuous idle animation loop.
@@ -153,3 +153,15 @@ Layout and motion: one portrait collage, varied photo arrangements, structural w
 Contrast: charcoal/paper 13.51:1, burgundy/paper and paper/burgundy 6.02:1. Existing placeholder contrast remains at least 5.60:1.
 Detector: ran once on the final UI source; reported only two warnings, Arial and cream/beige background. Both retain the established birthday-video direction, with reasons recorded in SCROLL-DESIGN.md. No detector errors.
 Limits: browser viewport testing, not physical phones. Direct file opening remains untested in the embedded browser; the ZIP contains all relative assets for offline opening.
+
+SCRAPBOOK TYPOGRAPHY, 2026-12-08: PASS
+Scope: eight word slips across scenes 1, 4, 5 and 7, following the user's confirmed scrapbook/sticky-note brief. Other copy retains the established readable faces.
+Purpose: Caveat is the handwritten note, Special Elite is the typewriter cutout, and Georgia is the serif cutout. Paper uses the existing yellow, peach and mint materials. Only each word's paper tilts, 2-3 degrees; it adds no idle animation.
+Assets: two local TTF files and their original OFL/Apache license texts in public/fonts. Hyperframes export readiness includes document.fonts.ready.
+Content: canonical seven-scene copy and nineteen-photo assertions pass. Live DOM preserves spaces between paper words and the exact original wording.
+Mobile 320x740: no horizontal overflow; paper rows measure 234, 335, 447, 379 and 447 design pixels within 610px containers. Opening, childhood and closing compositions inspected.
+Desktop 1280x900: no horizontal overflow, all nineteen photos loaded, eight word slips present, zero browser warnings/errors. Viewport override reset after checks.
+Hyperframes: lint has zero errors/warnings. Full portrait snapshots at 0, 26, 36 and 59 seconds inspected; words fit and remain separated from adjacent lines/photos.
+Contrast: charcoal on yellow 10.25:1, peach 9.91:1, mint 9.76:1.
+Detector: only the established Arial and cream-palette advisories; both retain documented design roles. Four delivery-gate blocks remain PASS under the explicit scrapbook brief.
+Delivery: HTML ZIP includes the two fonts and licenses. The scrapbook revision has now been rendered to out/cala-scrapbook-tanpa-musik.mp4. Verification confirms exactly 60 seconds, 1080x1920, 60fps, 3600 frames, zero audio streams and error-free full decode. Seven frames from the encoded video were visually reviewed. Git includes the source and local font assets; rendered MP4 files remain excluded.

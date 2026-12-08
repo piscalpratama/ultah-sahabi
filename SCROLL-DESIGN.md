@@ -6,6 +6,7 @@ Design Read: a personal birthday story with a paper-photo collage, ENERGY 3 / RH
 
 - Paper, charcoal and burgundy preserve the approved video palette; burgundy marks the celebration chapter.
 - Arial bold and Georgia preserve the video's contrast between celebratory statements and personal memory.
+- Approved scrapbook typography: selected words in scenes 1, 4, 5 and 7 sit on small yellow, peach or mint paper slips. Caveat supplies the handwritten note, Special Elite the typewriter cutout, and Georgia the serif cutout. Each word has a restrained 2-3 degree tilt and a soft paper shadow. Long sentences and the full recipient name keep their existing type. The two added font files are local with their license texts, and the video waits for them before capture. Text, timing and photos remain unchanged.
 - Portrait composition keeps the photos and type in the same relationship as the video, centered on wide screens and fitted to mobile screens.
 - Offset, soft shadows only on photo prints explain overlapping layers.
 - Seven distinct arrangements follow the seven existing story beats; no marketing sections or invented identities.

@@ -23,3 +23,6 @@ Musik juga dijeda ketika tab disembunyikan.
 Caption foto, label di bagian atas dan tombol Baca tanpa animasi sudah dihapus sesuai permintaan.
 Tujuh adegan menggunakan naskah yang telah disetujui. Adegan 5 dan 6 berbahasa Inggris.
 Penutup: Selamat ulang tahun, Muhammad Cala Sahabi. We love you.
+
+Beberapa kata memakai gaya kolase kertas dengan font tulisan tangan dan mesin tik.
+Biarkan folder public/fonts beserta file font di dalamnya agar tampilannya tetap sama.
